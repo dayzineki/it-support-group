@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Support Group — ремонт и сборка компьютеров</title>
+<meta name="description" content="Сборка, ремонт, диагностика и подбор комплектующих. Янтарная улица, 58в.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --line:#24324f;
+  --text:#e8edf7; --muted:#93a0b8; --accent:#3b82f6; --accent2:#22d3ee; --ok:#22c55e; --bad:#ef4444;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+.muted{color:var(--muted)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:15px;
+  padding:12px 22px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent);filter:none}
+.btn-sm{padding:8px 14px;font-size:14px}
+
+/* Навигация */
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:14px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+
+/* Первый экран */
+.hero{padding:80px 0 70px;background:radial-gradient(800px 400px at 85% 20%,rgba(59,130,246,.18),transparent),radial-gradient(600px 300px at 10% 90%,rgba(34,211,238,.1),transparent)}
+.hero-in{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.tag{color:var(--accent2);font-weight:600;font-size:14px;letter-spacing:.04em;margin-bottom:14px}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:560px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.facts{list-style:none;padding:0;margin:36px 0 0;display:flex;gap:32px;flex-wrap:wrap}
+.facts b{display:block;font-size:22px}
+.facts span{color:var(--muted);font-size:14px}
+.term{background:#060b16;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#3a4560}
+.term-bar i:first-child{background:#ef4444}.term-bar i:nth-child(2){background:#eab308}.term-bar i:nth-child(3){background:#22c55e}
+.term-bar span{margin-left:10px;color:var(--muted);font-size:13px}
+.term pre{margin:0;padding:18px;min-height:250px;font:14px/1.7 Consolas,"Courier New",monospace;color:#b8f5c8;white-space:pre-wrap}
+
+/* Секции */
+.sec{padding:80px 0}
+.alt{background:var(--bg2)}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:10px 0 34px;max-width:640px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.svc:hover{border-color:var(--accent);transform:translateY(-3px)}
+.svc .ico{font-size:28px}
+.svc h3{margin:0;font-size:18px}
+.svc p{color:var(--muted);font-size:15px;flex:1}
+.svc .price{font-weight:700;color:var(--accent2)}
+
+/* Подбор ПК */
+.builder{display:grid;grid-template-columns:1fr 1.35fr;gap:24px}
+.opts,.result{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.opt-group{margin-bottom:22px}
+.opt-title{display:block;font-weight:600;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:14px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent)}
+.checks{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+.checks div::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(34,197,94,.18);color:var(--ok);margin-right:10px;font-weight:700;font-size:12px}
+.checks div.bad::before{content:"!";background:rgba(239,68,68,.18);color:var(--bad)}
+.parts{width:100%;border-collapse:collapse;font-size:15px}
+.parts td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.parts td:first-child{color:var(--muted);width:30%}
+.parts td:last-child{text-align:right;white-space:nowrap;color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0}
+.total b{font-size:26px;color:var(--accent2)}
+
+/* Заявка */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:flex;flex-direction:column;gap:16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;column-gap:14px;color:var(--muted);font-size:15px}
+.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--accent2);font-weight:800}
+.steps b{color:var(--text)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:16px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:15px;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 13px;outline:none;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.invalid{border-color:var(--bad)!important}
+.err{color:var(--bad);font-size:14px;min-height:0}
+.err:empty{display:none}
+.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);border-radius:10px;padding:14px;font-size:15px}
+.ok b{font-size:20px;color:var(--ok)}
+
+/* Статус */
+.status-form{display:flex;gap:10px}
+.status-form input{flex:1;text-transform:uppercase}
+.track{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.track h3{margin:0 0 4px;font-size:18px}
+.track .info{color:var(--muted);font-size:14px;margin-bottom:18px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bar div{padding-top:12px;border-top:4px solid var(--line);font-size:13px;color:var(--muted)}
+.bar div.done{border-color:var(--accent);color:var(--text)}
+.nf{margin-top:18px;color:var(--bad)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--accent2);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+
+/* Контакты */
+.contact{display:flex;flex-direction:column;gap:14px;margin:24px 0 26px}
+.contact span{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.contact p{font-size:18px;font-weight:600}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--card)}
+.map-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:340px;text-align:center}
+.map-link:hover b{color:var(--accent2)}
+.map-link .pin{font-size:44px}
+
+.foot{border-top:1px solid var(--line);padding:26px 0;font-size:14px}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Телефоны */
+.hero-in>*,.builder>*,.two>*,.grid3>*{min-width:0}
+.form input,.form select,.form textarea{width:100%;min-width:0}
+.status-form input{min-width:0}
+@media (max-width:900px){
+  .hero-in,.builder,.two{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .nav .btn-sm{display:none}
+  .burger{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{padding:14px 20px;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .grid3{grid-template-columns:1fr}
+  .sec{padding:56px 0}
+  .hero{padding:48px 0}
+  .opts,.result,.form{padding:18px}
+  .parts{font-size:14px}
+  .parts td:first-child{font-size:12px;width:auto}
+  .parts td:last-child{font-size:13px}
+  .parts td:nth-child(2){overflow-wrap:anywhere}
+}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="logo-mark">IT</span>Support Group</a>
+    <nav class="links" id="links">
+      <a href="#services">Услуги</a>
+      <a href="#builder">Подбор ПК</a>
+      <a href="#order">Заявка</a>
+      <a href="#status">Статус</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#order" class="btn btn-sm">Оставить заявку</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="tag">Сервисный центр · Янтарная улица, 58в</p>
+      <h1>Соберём, починим и&nbsp;настроим ваш компьютер</h1>
+      <p class="lead">Диагностика, ремонт, сборка на заказ и подбор комплектующих под вашу задачу и бюджет.
+        Работаем с ПК, ноутбуками и офисной техникой.</p>
+      <div class="hero-btns">
+        <a href="#order" class="btn">Оставить заявку</a>
+        <a href="#builder" class="btn btn-ghost">Подобрать ПК</a>
+      </div>
+      <ul class="facts">
+        <li><b>30 мин</b><span>диагностика</span></li>
+        <li><b>1–2 дня</b><span>обычный ремонт</span></li>
+        <li><b>гарантия</b><span>на работу</span></li>
+      </ul>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>diagnostics.exe</span></div>
+        <pre id="term"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <div class="wrap">
+    <h2>Услуги</h2>
+    <p class="sub">Цены примерные — точную стоимость назовём после диагностики.</p>
+    <div class="grid3" id="servicesGrid"></div>
+  </div>
+</section>
+
+<section id="builder" class="sec alt">
+  <div class="wrap">
+    <h2>Подбор компьютера</h2>
+    <p class="sub">Выберите задачу и бюджет — сайт предложит сборку и проверит совместимость деталей.</p>
+    <div class="builder">
+      <div class="opts">
+        <div class="opt-group">
+          <span class="opt-title">Для чего компьютер</span>
+          <div class="seg" id="purpose">
+            <button data-v="office" class="on">Офис и учёба</button>
+            <button data-v="games">Игры</button>
+            <button data-v="design">Графика и видео</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <span class="opt-title">Бюджет</span>
+          <div class="seg" id="tier">
+            <button data-v="0" class="on">Эконом</button>
+            <button data-v="1">Оптимум</button>
+            <button data-v="2">Максимум</button>
+          </div>
+        </div>
+        <div class="checks" id="checks"></div>
+      </div>
+      <div class="result">
+        <table class="parts" id="parts"></table>
+        <div class="total"><span>Итого примерно</span><b id="total"></b></div>
+        <button class="btn" id="orderBuild">Заказать эту сборку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Заявка на ремонт или сборку</h2>
+      <p class="sub">Заполните форму — мы перезвоним и согласуем время. После отправки вы получите номер заявки, по нему можно проверить статус.</p>
+      <ol class="steps">
+        <li><b>Заявка</b>Вы описываете проблему</li>
+        <li><b>Диагностика</b>Находим причину и называем цену</li>
+        <li><b>Ремонт</b>Делаем только после вашего согласия</li>
+        <li><b>Выдача</b>Проверяем вместе с вами</li>
+      </ol>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Ваше имя<input name="name" required placeholder="Например, Алексей"></label>
+      <label>Телефон<input name="phone" required placeholder="+7 (7__) ___-__-__" inputmode="tel"></label>
+      <label>Устройство
+        <select name="device">
+          <option>Компьютер (системный блок)</option>
+          <option>Ноутбук</option>
+          <option>Сборка нового ПК</option>
+          <option>Принтер / оргтехника</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label>Что случилось<textarea name="problem" rows="4" required placeholder="Например: не включается, шумит, тормозит"></textarea></label>
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div class="ok" id="ok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section id="status" class="sec alt">
+  <div class="wrap narrow">
+    <h2>Статус заявки</h2>
+    <p class="sub">Введите номер, который вы получили после отправки заявки.</p>
+    <form class="status-form" id="statusForm">
+      <input id="ticket" placeholder="ITS-0000" autocomplete="off">
+      <button class="btn" type="submit">Проверить</button>
+    </form>
+    <div id="statusOut"></div>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="wrap narrow">
+    <h2>Частые вопросы</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section id="contacts" class="sec alt">
+  <div class="wrap two">
+    <div>
+      <h2>Контакты</h2>
+      <div class="contact">
+        <p><span>Адрес</span>Янтарная улица, 58в</p>
+        <p><span>Режим работы</span>Пн–Пт 10:00–19:00, Сб 10:00–16:00</p>
+        <p><span>Телефон</span>+7 (___) ___-__-__</p>
+      </div>
+      <a class="btn btn-ghost" target="_blank" rel="noopener"
+         href="https://2gis.kz/almaty/search/%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%2058%D0%B2">Открыть в 2ГИС</a>
+    </div>
+    <div class="map">
+      <a class="map-link" target="_blank" rel="noopener" href="https://yandex.kz/maps/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2058%D0%B2&z=16">
+        <span class="pin">📍</span><b>Янтарная улица, 58в</b><span class="muted">Открыть на Яндекс Картах</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b>IT Support Group</b> · Янтарная улица, 58в</span>
+  </div>
+</footer>
+
+<script>
+/* IT Support Group — логика сайта */
+const $ = s => document.querySelector(s);
+const tg = n => n.toLocaleString('ru-RU') + ' ₸';
+
+/* ---------- Мобильное меню ---------- */
+$('#burger').addEventListener('click', () => $('#links').classList.toggle('open'));
+document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => $('#links').classList.remove('open')));
+
+/* ---------- «Терминал» на первом экране ---------- */
+const LINES = [
+  '> Запуск диагностики...',
+  '  CPU ........... OK   45°C',
+  '  RAM 16 GB ..... OK',
+  '  SSD 512 GB .... OK   здоровье 98%',
+  '  GPU ........... OK   52°C',
+  '  Блок питания .. OK',
+  '> Неисправностей не найдено ✓',
+  '> Компьютер готов к выдаче'
+];
+(function type(i = 0, j = 0){
+  const el = $('#term');
+  if (i >= LINES.length) { setTimeout(() => { el.textContent = ''; type(); }, 3500); return; }
+  if (j <= LINES[i].length) { el.textContent = LINES.slice(0, i).join('\n') + (i ? '\n' : '') + LINES[i].slice(0, j); setTimeout(() => type(i, j + 1), 28); }
+  else setTimeout(() => type(i + 1, 0), 250);
+})();
+
+/* ---------- Услуги ---------- */
+const SERVICES = [
+  ['🔍', 'Диагностика', 'Находим причину неисправности: проверяем все комплектующие и систему.', 'от 3 000 ₸'],
+  ['🛠', 'Ремонт ПК и ноутбуков', 'Замена неисправных деталей, ремонт разъёмов, восстановление после залития.', 'от 5 000 ₸'],
+  ['🖥', 'Сборка на заказ', 'Собираем компьютер из ваших или наших комплектующих, тестируем под нагрузкой.', 'от 10 000 ₸'],
+  ['🧩', 'Подбор комплектующих', 'Подберём детали под задачу и бюджет, проверим совместимость.', 'бесплатно при сборке'],
+  ['🌀', 'Чистка и обслуживание', 'Чистка от пыли, замена термопасты, проверка температуры.', 'от 6 000 ₸'],
+  ['💿', 'Установка Windows и программ', 'Установка системы, драйверов и нужных программ, перенос данных.', 'от 5 000 ₸']
+];
+$('#servicesGrid').innerHTML = SERVICES.map(([i, h, p, c]) =>
+  `<div class="svc"><span class="ico">${i}</span><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></div>`).join('');
+
+/* ---------- Подбор ПК ---------- */
+// Каждая сборка: деталь, название, цена; у процессора и платы — сокет, у БП — мощность, у остальных — потребление.
+const BUILDS = {
+  office: [
+    { cpu:['Intel Core i3-12100', 52000, 'LGA1700', 60], mb:['ASUS H610M-K', 38000, 'LGA1700'], ram:['8 ГБ DDR4 3200', 12000], ssd:['SSD 256 ГБ NVMe', 14000], gpu:['Встроенная графика', 0, 0], psu:['400 Вт', 15000, 400], case:['Корпус mATX', 14000] },
+    { cpu:['Intel Core i5-12400', 78000, 'LGA1700', 65], mb:['MSI PRO B760M-E', 52000, 'LGA1700'], ram:['16 ГБ DDR4 3200', 22000], ssd:['SSD 512 ГБ NVMe', 22000], gpu:['Встроенная графика', 0, 0], psu:['450 Вт', 18000, 450], case:['Корпус mATX', 16000] },
+    { cpu:['AMD Ryzen 5 7600', 105000, 'AM5', 65], mb:['Gigabyte B650M DS3H', 70000, 'AM5'], ram:['32 ГБ DDR5 5600', 55000], ssd:['SSD 1 ТБ NVMe', 38000], gpu:['Встроенная графика', 0, 0], psu:['550 Вт 80+ Bronze', 25000, 550], case:['Корпус mATX с вентиляторами', 22000] }
+  ],
+  games: [
+    { cpu:['Intel Core i5-12400F', 65000, 'LGA1700', 65], mb:['MSI PRO B760M-E', 52000, 'LGA1700'], ram:['16 ГБ DDR4 3200', 22000], ssd:['SSD 512 ГБ NVMe', 22000], gpu:['GeForce RTX 3050 8 ГБ', 120000, 130], psu:['550 Вт 80+ Bronze', 25000, 550], case:['Корпус ATX', 20000] },
+    { cpu:['AMD Ryzen 5 7600', 105000, 'AM5', 65], mb:['Gigabyte B650 Gaming X', 90000, 'AM5'], ram:['32 ГБ DDR5 6000', 60000], ssd:['SSD 1 ТБ NVMe', 38000], gpu:['GeForce RTX 4060 Ti 8 ГБ', 210000, 165], psu:['650 Вт 80+ Gold', 38000, 650], case:['Корпус ATX с вентиляторами', 30000] },
+    { cpu:['AMD Ryzen 7 7800X3D', 210000, 'AM5', 120], mb:['ASUS TUF B650-Plus', 115000, 'AM5'], ram:['32 ГБ DDR5 6000', 60000], ssd:['SSD 2 ТБ NVMe', 70000], gpu:['GeForce RTX 4070 Super 12 ГБ', 340000, 220], psu:['750 Вт 80+ Gold', 50000, 750], case:['Корпус ATX, хороший обдув', 40000] }
+  ],
+  design: [
+    { cpu:['Intel Core i5-12400', 78000, 'LGA1700', 65], mb:['MSI PRO B760M-E', 52000, 'LGA1700'], ram:['32 ГБ DDR4 3200', 40000], ssd:['SSD 1 ТБ NVMe', 38000], gpu:['GeForce RTX 3050 8 ГБ', 120000, 130], psu:['550 Вт 80+ Bronze', 25000, 550], case:['Корпус ATX', 20000] },
+    { cpu:['Intel Core i5-14600K', 150000, 'LGA1700', 125], mb:['ASUS TUF B760-Plus', 85000, 'LGA1700'], ram:['32 ГБ DDR5 6000', 60000], ssd:['SSD 1 ТБ NVMe', 38000], gpu:['GeForce RTX 4060 Ti 16 ГБ', 240000, 165], psu:['750 Вт 80+ Gold', 50000, 750], case:['Корпус ATX с вентиляторами', 30000] },
+    { cpu:['Intel Core i7-14700K', 210000, 'LGA1700', 150], mb:['MSI PRO Z790-P', 120000, 'LGA1700'], ram:['64 ГБ DDR5 6000', 115000], ssd:['SSD 2 ТБ NVMe', 70000], gpu:['GeForce RTX 4070 Ti Super 16 ГБ', 430000, 285], psu:['850 Вт 80+ Gold', 62000, 850], case:['Корпус ATX, хороший обдув', 40000] }
+  ]
+};
+const LABELS = { cpu:'Процессор', mb:'Материнская плата', ram:'Оперативная память', ssd:'Накопитель', gpu:'Видеокарта', psu:'Блок питания', case:'Корпус' };
+let purpose = 'office', tier = 0;
+
+function renderBuild(){
+  const b = BUILDS[purpose][tier];
+  $('#parts').innerHTML = Object.keys(LABELS).map(k =>
+    `<tr><td>${LABELS[k]}</td><td>${b[k][0]}</td><td>${b[k][1] ? tg(b[k][1]) : '—'}</td></tr>`).join('');
+  const total = Object.values(b).reduce((s, p) => s + p[1], 0) + 10000; // + сборка
+  $('#total').textContent = '≈ ' + tg(total);
+
+  // Проверка совместимости
+  const need = b.cpu[3] + b.gpu[2] + 100;          // процессор + видеокарта + остальное
+  const sockOk = b.cpu[2] === b.mb[2];
+  const psuOk = b.psu[2] >= need * 1.3;              // запас мощности 30%
+  $('#checks').innerHTML =
+    `<div class="${sockOk ? '' : 'bad'}">Сокет процессора и платы: ${b.cpu[2]} = ${b.mb[2]}</div>` +
+    `<div class="${psuOk ? '' : 'bad'}">Блок питания ${b.psu[2]} Вт при нагрузке ≈ ${need} Вт (запас ${Math.round((b.psu[2] / need - 1) * 100)}%)</div>` +
+    `<div>В стоимость включена сборка и тест под нагрузкой (10 000 ₸)</div>`;
+}
+function seg(id, set){
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    set(b.dataset.v); renderBuild();
+  });
+}
+seg('#purpose', v => purpose = v);
+seg('#tier', v => tier = +v);
+renderBuild();
+
+$('#orderBuild').addEventListener('click', () => {
+  const b = BUILDS[purpose][tier];
+  const f = $('#form');
+  f.device.value = 'Сборка нового ПК';
+  f.problem.value = 'Хочу заказать сборку: ' + Object.keys(LABELS).map(k => b[k][0]).join(', ') + '. Итого ' + $('#total').textContent + '.';
+  location.hash = '#order';
+  f.name.focus();
+});
+
+/* ---------- Заявки (хранятся в браузере) ---------- */
+const KEY = 'itsg-tickets';
+let memory = {}; // запасной вариант, если хранилище браузера недоступно
+const tickets = () => { try { return JSON.parse(localStorage.getItem(KEY)) || memory; } catch { return memory; } };
+
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, err = [];
+  [...f.querySelectorAll('[required]')].forEach(i => i.classList.remove('invalid'));
+  if (f.name.value.trim().length < 2) { err.push('Укажите имя'); f.name.classList.add('invalid'); }
+  const digits = f.phone.value.replace(/\D/g, '');
+  if (digits.length !== 11 || !/^[78]/.test(digits)) { err.push('Телефон: 11 цифр, например +7 701 123 45 67'); f.phone.classList.add('invalid'); }
+  if (f.problem.value.trim().length < 5) { err.push('Опишите проблему'); f.problem.classList.add('invalid'); }
+  $('#err').textContent = err.join(' · ');
+  if (err.length) return;
+
+  const all = tickets();
+  let id; do { id = 'ITS-' + Math.floor(1000 + Math.random() * 9000); } while (all[id]);
+  all[id] = { name: f.name.value.trim(), device: f.device.value, problem: f.problem.value.trim(), t: Date.now() };
+  memory = all;
+  try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
+
+  $('#ok').hidden = false;
+  $('#ok').innerHTML = `Заявка принята! Ваш номер: <b>${id}</b><br>Мы перезвоним в течение 15 минут в рабочее время.`;
+  f.reset();
+  $('#ticket').value = id;
+});
+
+/* ---------- Статус заявки ---------- */
+const STAGES = ['Принята', 'Диагностика', 'В работе', 'Готово к выдаче'];
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+$('#statusForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('#ticket').value.trim().toUpperCase();
+  const t = tickets()[id], out = $('#statusOut');
+  if (!t) { out.innerHTML = `<p class="nf">Заявка «${esc(id) || '—'}» не найдена. Проверьте номер.</p>`; return; }
+  // Демонстрация: этап меняется со временем (каждые 2 минуты)
+  const stage = Math.min(STAGES.length - 1, Math.floor((Date.now() - t.t) / 120000));
+  out.innerHTML = `<div class="track"><h3>${id} · ${STAGES[stage]}</h3>
+    <div class="info">${esc(t.name)} · ${esc(t.device)} · ${new Date(t.t).toLocaleString('ru-RU')}</div>
+    <div class="bar">${STAGES.map((s, i) => `<div class="${i <= stage ? 'done' : ''}">${s}</div>`).join('')}</div></div>`;
+});
+
+/* ---------- Вопросы ---------- */
+const FAQ = [
+  ['Сколько стоит диагностика?', 'Диагностика стоит от 3 000 ₸. Если вы соглашаетесь на ремонт, диагностика бесплатна.'],
+  ['Сколько длится ремонт?', 'Обычный ремонт — 1–2 дня. Если нужно заказать деталь, срок назовём заранее.'],
+  ['Можно принести свои комплектующие?', 'Да. Мы проверим их совместимость и соберём компьютер из ваших деталей.'],
+  ['Сохранятся ли мои файлы?', 'Перед любой работой с диском мы предупреждаем и при необходимости делаем копию данных.'],
+  ['Есть ли гарантия?', 'Да, на выполненную работу и установленные нами детали даётся гарантия.']
+];
+$('#faqList').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+</script>
+</body>
+</html>
