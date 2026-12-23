@@ -433,15 +433,19 @@ const tickets = () => { try { return JSON.parse(localStorage.getItem(KEY)) || me
 
 // Заявки пересылает на почту сервис FormSubmit
 const MAIL_URL = 'https://formsubmit.co/ajax/dayzineki@gmail.com';
+// Письмо приходит, но ответ сервиса идёт до полутора минут, поэтому клиент ждёт не дольше WAIT_MS
+const WAIT_MS = 4000;
+const SEND_ERR = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +7 (747) 306-56-03';
 async function sendTicket(id, t, phone, honey){
   const res = await fetch(MAIL_URL, {
     method: 'POST',
+    keepalive: true, // отправка продолжится, даже если закрыть страницу
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ _subject: `Новая заявка ${id}`, _template: 'table', _honey: honey,
       'Номер': id, 'Имя': t.name, 'Телефон': phone, 'Устройство': t.device, 'Проблема': t.problem })
   });
   const data = await res.json();
-  if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'HTTP ' + res.status);
+  if (String(data.success) !== 'true') throw Object.assign(new Error(data.message || 'HTTP ' + res.status), { refused: true });
 }
 
 $('#form').addEventListener('submit', async e => {
@@ -464,10 +468,20 @@ $('#form').addEventListener('submit', async e => {
   btn.disabled = true; btn.textContent = 'Отправляем…';
   $('#ok').hidden = true;
   try {
-    await sendTicket(id, ticket, f.phone.value.trim(), f._honey.value);
+    const sending = sendTicket(id, ticket, f.phone.value.trim(), f._honey.value);
+    let accepted = false;
+    sending.catch(e3 => {
+      // Поздний обрыв связи не ошибка: заявка уже ушла. Явный отказ сервиса показываем.
+      if (!accepted || !e3.refused) return;
+      console.error('Сервис отклонил заявку:', e3.message);
+      $('#ok').hidden = true;
+      $('#err').textContent = SEND_ERR;
+    });
+    await Promise.race([sending, new Promise(done => setTimeout(done, WAIT_MS))]);
+    accepted = true;
   } catch (e2) {
     console.error('Заявка не отправлена:', e2.message);
-    $('#err').textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +7 (747) 306-56-03';
+    $('#err').textContent = SEND_ERR;
     return;
   } finally {
     btn.disabled = false; btn.textContent = 'Отправить заявку';
@@ -477,7 +491,7 @@ $('#form').addEventListener('submit', async e => {
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
 
   $('#ok').hidden = false;
-  $('#ok').innerHTML = `Заявка принята! Ваш номер: <b>${id}</b><br>Мы перезвоним в течение 15 минут в рабочее время.`;
+  $('#ok').innerHTML = `Ваша заявка принята! Номер заявки: <b>${id}</b><br>Мы перезвоним в течение 15 минут в рабочее время.`;
   f.reset();
   $('#ticket').value = id;
 });
