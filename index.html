@@ -25,6 +25,7 @@ a{color:inherit;text-decoration:none}
 /* Кнопки */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:15px;
   padding:12px 22px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn:hover{filter:brightness(1.12)}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--accent);filter:none}
@@ -271,8 +272,10 @@ details p{color:var(--muted);margin-top:10px}
         </select>
       </label>
       <label>Что случилось<textarea name="problem" rows="4" required placeholder="Например: не включается, шумит, тормозит"></textarea></label>
-      <p class="err" id="err"></p>
+      <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Отправить заявку</button>
+      <p class="muted" style="font-size:13px">Данные заявки отправляются нам на почту через сервис FormSubmit.</p>
       <div class="ok" id="ok" hidden></div>
     </form>
   </div>
@@ -428,7 +431,20 @@ const KEY = 'itsg-tickets';
 let memory = {}; // запасной вариант, если хранилище браузера недоступно
 const tickets = () => { try { return JSON.parse(localStorage.getItem(KEY)) || memory; } catch { return memory; } };
 
-$('#form').addEventListener('submit', e => {
+// Заявки пересылает на почту сервис FormSubmit
+const MAIL_URL = 'https://formsubmit.co/ajax/dayzineki@gmail.com';
+async function sendTicket(id, t, phone, honey){
+  const res = await fetch(MAIL_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _subject: `Новая заявка ${id}`, _template: 'table', _honey: honey,
+      'Номер': id, 'Имя': t.name, 'Телефон': phone, 'Устройство': t.device, 'Проблема': t.problem })
+  });
+  const data = await res.json();
+  if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'HTTP ' + res.status);
+}
+
+$('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, err = [];
   [...f.querySelectorAll('[required]')].forEach(i => i.classList.remove('invalid'));
@@ -441,7 +457,22 @@ $('#form').addEventListener('submit', e => {
 
   const all = tickets();
   let id; do { id = 'ITS-' + Math.floor(1000 + Math.random() * 9000); } while (all[id]);
-  all[id] = { name: f.name.value.trim(), device: f.device.value, problem: f.problem.value.trim(), t: Date.now() };
+  const ticket = { name: f.name.value.trim(), device: f.device.value, problem: f.problem.value.trim(), t: Date.now() };
+
+  const btn = f.querySelector('[type=submit]');
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = 'Отправляем…';
+  $('#ok').hidden = true;
+  try {
+    await sendTicket(id, ticket, f.phone.value.trim(), f._honey.value);
+  } catch (e2) {
+    console.error('Заявка не отправлена:', e2.message);
+    $('#err').textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +7 (747) 306-56-03';
+    return;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Отправить заявку';
+  }
+  all[id] = ticket;
   memory = all;
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {}
 
